@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { supabase as supabaseAdmin } from '@/lib/supabase'
 import DashboardLayout from '@/components/DashboardLayout'
 import { PIPELINE_STAGES, getStageLabel } from '@/lib/pipelineStages'
+import ManagementMotivationPopup from '@/components/ManagementMotivationPopup'
 
 interface DashboardStats {
   totalRevenueEarned: number
@@ -696,7 +697,7 @@ const renegeCount = renegeData.length
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-6">
-
+      <ManagementMotivationPopup userId={user?.id} fullName={user?.full_name} role={user?.role} />
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-6 text-white">
           <h1 className="text-2xl font-bold mb-2">Management Dashboard</h1>
