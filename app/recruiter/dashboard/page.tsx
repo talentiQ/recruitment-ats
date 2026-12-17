@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import StaleCandidatesBanner from '@/components/StaleCandidatesBanner'
 import RewardsPanel from '@/components/Rewardspanel'
+import DailyMotivationPopup  from '@/components/DailyMotivationPopup'
 
 export default function RecruiterDashboard() {
   const router = useRouter()
@@ -257,7 +258,7 @@ export default function RecruiterDashboard() {
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-6">
         <StaleCandidatesBanner userId={user?.id} userRole={user?.role} />
-
+        <DailyMotivationPopup userId={user?.id} fullName={user?.full_name} role={user?.role} />
         {/* Welcome */}
         <div className="text-center">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
@@ -278,7 +279,7 @@ export default function RecruiterDashboard() {
             </div>
           )}
         </div>
-
+        
         {/* Monthly Target & AI Prediction */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="card">
