@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import StaleCandidatesBanner from '@/components/StaleCandidatesBanner'
 import TLRewardsSection from '@/components/TLRewardsSection'
+import DailyMotivationPopup  from '@/components/DailyMotivationPopup'
 
 // ─── Pro-rated target helpers (mirrors management dashboard) ─────────────────
 
@@ -473,6 +474,7 @@ const annualAchievement = calcAchievementPct(
       <div className="space-y-6">
         {/* Header */}
         <StaleCandidatesBanner userId={user?.id} userRole={user?.role} />
+        <DailyMotivationPopup userId={user?.id} fullName={user?.full_name} role={user?.role} />
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Team Leader Dashboard</h2>
           <p className="text-gray-600">Detailed team performance monitoring & oversight</p>
