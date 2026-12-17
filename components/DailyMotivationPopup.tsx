@@ -22,7 +22,7 @@ export default function DailyMotivationPopup({ userId, fullName, role }: { userI
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    if (!userId || role !== 'recruiter') return
+    if (!userId || role !== 'recruiter' && role !== 'team_leader') return
     const today = istYmd()
     const key = `daily_motivation_shown_${userId}`
     try { if (localStorage.getItem(key) === today) return } catch {}
