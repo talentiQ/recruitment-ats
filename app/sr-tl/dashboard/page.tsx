@@ -5,6 +5,7 @@ import StaleCandidatesBanner from '@/components/StaleCandidatesBanner'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import ManagerMotivationPopup from '@/components/ManagerMotivationPopup'
 
 function getActiveMonths(
   periodStart: string,
@@ -305,7 +306,7 @@ export default function SrTeamLeaderDashboard() {
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-6">
         <StaleCandidatesBanner userId={user?.id} userRole={user?.role} />
-
+        <ManagerMotivationPopup userId={user?.id} fullName={user?.full_name} role={user?.role} />
         {/* Welcome Header */}
         <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-6 text-white">
           <h1 className="text-3xl font-bold mb-2">Welcome, {user?.full_name}</h1>
